@@ -1,0 +1,3086 @@
+:root {
+  --bg: #f7f7f8;
+  --fg: #111;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #111;
+  --card: #fff;
+
+  /* pridané: univerzálne rádiusy pre menej "bubble" look */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+/* Layout */
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+}
+
+.logo-horizontal {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.top-actions select {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  background: white;
+}
+
+/* --- TABS (PREPÍSANÉ: už nie pill, ale klasická horizontálna navigácia) --- */
+.tabs {
+  display: flex;
+  gap: 16px;
+  padding: 0 16px 8px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+/* jednotlivá tab položka vyzerá skôr ako link, nie kapsula */
+.tabs .btn {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 0;
+  min-height: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.2;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+/* hover = len spodná linka */
+.tabs .btn:hover {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: 0 2px 0 var(--accent);
+}
+
+/* "active" tab = .solid u teba → spravíme ju ako podčiarknutú */
+.tabs .btn.solid {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  box-shadow: 0 2px 0 var(--accent);
+}
+
+/* fallback pre outline v tabu – vyzerá rovnako ako default */
+.tabs .btn.outline {
+  background: transparent;
+  border: 0;
+  color: var(--fg);
+  box-shadow: none;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+  flex-grow: 1;
+}
+
+/* Buttons (UPRAVENÉ: už nie 999px, žiadne nafúknutie) */
+.btn {
+  min-height: 34px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s, box-shadow 0.2s;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* plné tlačidlo (primárne) */
+.btn.solid {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.btn.solid:hover {
+  background: #000;
+  border-color: #000;
+}
+
+/* outline tlačidlo: prázdne pozadie, hranaté */
+.btn.outline {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--accent);
+  box-shadow: none;
+}
+
+.btn.outline:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* jemné tlačidlo bez rámika */
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg);
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* full width tlačidlo (napr. "Prihlásiť sa") */
+.btn-full {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+/* Cards (UPRAVENÉ: menej zaoblené, menej "nafúknuté") */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.card + .card {
+  margin-top: 12px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Grids & Lists */
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid2 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.stack > * + * {
+  margin-top: 12px;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Text utilities */
+.bold {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Badges (UPRAVENÉ: už nie 999px kapsule) */
+.badge {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  background: #fff;
+  color: var(--fg);
+  box-shadow: none;
+}
+
+.badge.ok {
+  border-color: #16a34a;
+  color: #166534;
+}
+
+/* Search box */
+.search input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  text-align: left;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.table td {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Footer */
+.footer {
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Auth layout ---------- */
+.auth {
+  min-height: calc(100vh - 120px);
+  display: grid;
+  place-items: start center;
+  padding: 32px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.auth-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.auth-subtitle {
+  margin: -6px 0 4px;
+  color: var(--muted);
+}
+
+/* ---------- Form ---------- */
+.form-row {
+  display: grid;
+  gap: 6px;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.form-input:focus-within,
+.form-input:focus {
+  outline: none;
+  border-color: #cfd2d9;
+}
+
+.with-addon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0; /* wrapper */
+}
+
+.with-addon > input {
+  border: 0;
+  padding: 10px 12px;
+  outline: none;
+  width: 100%;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.input-addon {
+  border: 0;
+  background: transparent;
+  padding: 0 12px;
+  cursor: pointer;
+  color: var(--muted);
+  border-left: 1px solid var(--border);
+  height: 100%;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.input-addon:hover {
+  color: var(--fg);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* ---------- Tips ---------- */
+.tips {
+  display: grid;
+  gap: 6px;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tips code {
+  display: inline-block;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  font-size: 12px;
+  color: var(--fg);
+}
+
+/* ---------- Alerts (jemné) ---------- */
+.alert {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: #fff5f5;
+}
+
+.alert.error {
+  border-color: #fecaca;
+  color: #7f1d1d;
+  background: #fff1f2;
+}
+
+/* ===================================================================== */
+/* ======================= PROFIL – DOPLNKY ============================ */
+/* ===================================================================== */
+
+/* ľahká vnútorná medzera pre obsah v Carde */
+.card-body {
+  padding-top: 4px;
+}
+
+/* utility pre rozloženie, používané v Profile.tsx */
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-3 {
+  gap: 12px;
+}
+
+.mb-3 {
+  margin-bottom: 12px;
+}
+
+/* vstupné polia pre profil – rovnaký vizuál ako .form-input */
+.input,
+.table input,
+.table select {
+  width: 100%;
+  height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  font-size: 14px;
+}
+
+.input:focus,
+.table input:focus,
+.table select:focus {
+  border-color: #cfd2d9;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.03);
+}
+
+/* menšie chybové hlášky pod políčkami */
+.form-error {
+  color: #b91c1c;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* kompaktnejší štýl profilovej tabuľky */
+.table.compact th,
+.table.compact td {
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.table.compact th {
+  width: 220px;
+  padding-right: 16px;
+  color: var(--fg);
+  font-weight: 700;
+}
+
+/* avatar (kruh s fotkou alebo iniciálmi) */
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f1f5ff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* e-mail link – bez podčiarknutia, iba na hover */
+a[href^="mailto:"] {
+  text-decoration: none;
+}
+
+a[href^="mailto:"]:hover {
+  text-decoration: underline;
+}
+
+/* ===== CUSTOM CHECKBOX pre profil ===== */
+.table input[type="checkbox"] {
+  /* schová pôvodný vzhľad */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  background: #fff;
+  transition: all 0.15s ease;
+}
+
+.table input[type="checkbox"]:hover {
+  border-color: #999;
+}
+
+.table input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.table input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* read-only vzhľad pre zamknuté polia */
+.input.ro {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--fg);
+}
+
+.input.ro:focus {
+  box-shadow: none;
+  border-color: transparent;
+  outline: none;
+  cursor: default;
+}
+
+/* read-only vzhľad pre zamknuté polia (duplicitný blok zlúčený vyššie) */
+.input.ro {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--fg);
+}
+
+.input.ro:focus {
+  box-shadow: none;
+  border-color: transparent;
+  outline: none;
+  cursor: default;
+}
+
+.table td.grade-cell {
+  text-align: center;
+}
+
+.table td.points-cell {
+  text-align: right;
+}
+
+.badge[title] {
+  cursor: help;
+}
+
+/* ===== Modern table look for Grades ===== */
+.table-modern thead th {
+  font-weight: 700;
+  color: var(--muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-modern tbody td {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.table-modern .right {
+  text-align: right;
+}
+
+.table-modern .center {
+  text-align: center;
+}
+
+.table-modern .mono {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.row-hover:hover td {
+  background: #fafafa;
+}
+
+/* ===== Chips / badges ===== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.chip.subtle {
+  background: #f6f7fb;
+  border-color: #e6e9f2;
+}
+
+.chip.code {
+  background: #eef2ff;
+  border-color: #dbe3ff;
+  color: #1d4ed8;
+}
+
+.course-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.course-name {
+  color: var(--fg);
+}
+
+/* Grade chips */
+.chip.grade {
+  border: 0;
+  color: #fff;
+}
+
+.chip.grade.A {
+  background: #16a34a;
+}
+
+.chip.grade.B {
+  background: #3b82f6;
+}
+
+.chip.grade.C {
+  background: #eab308;
+  color: #111;
+}
+
+.chip.grade.D {
+  background: #f97316;
+}
+
+.chip.grade.E {
+  background: #dc2626;
+}
+
+.chip.grade.F {
+  background: #991b1b;
+}
+
+/* Small utility container used in actions */
+.flex {
+  display: inline-flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.points {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.points .bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f1f3f6;
+  overflow: hidden;
+}
+
+.points .bar > span {
+  display: block;
+  height: 100%;
+  background: #111; /* var(--accent) ak chceš */
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+/* --- Grades: progress bar pre body (farebný podľa známky) --- */
+.points {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.points .bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f1f3f6;
+  overflow: hidden;
+}
+
+.points .bar > .fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+  background: #111;
+}
+
+.points .bar > .fill.grade-A {
+  background: #16a34a;
+}
+
+.points .bar > .fill.grade-B {
+  background: #3b82f6;
+}
+
+.points .bar > .fill.grade-C {
+  background: #eab308;
+}
+
+.points .bar > .fill.grade-D {
+  background: #f97316;
+}
+
+.points .bar > .fill.grade-E {
+  background: #dc2626;
+}
+
+.points .bar > .fill.grade-F {
+  background: #991b1b;
+}
+
+/* menšie obrazovky – skryť progress, nech sa neláme riadok */
+@media (max-width: 520px) {
+  .points .bar {
+    display: none;
+  }
+}
+
+/* Lepšie rozostupy medzi stĺpcami Body a Známka */
+.table th.right,
+.table td.right {
+  padding-right: 24px; /* alebo 28px, ak chceš väčší odstup */
+}
+
+/* Kapacitná lišta pri termínoch */
+.session-cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-cap .bar {
+  width: 160px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f1f3f6;
+  overflow: hidden;
+}
+
+.session-cap .bar > span {
+  display: block;
+  height: 100%;
+  background: #111;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Chip stavy */
+.chip.success {
+  background: #e7f8ee;
+  border-color: #b9e8c9;
+  color: #166534;
+}
+
+.chip.gray {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.chip.warn {
+  background: #fff7ed;
+  border-color: #ffedd5;
+  color: #9a3412;
+}
+
+/* --- Katalóg predmetov: filtre --- */
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 160px 160px 160px;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 720px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- Kapacita v kartách --- */
+.cap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cap .bar {
+  width: 200px;
+  height: 6px;
+  border-radius: 999px;
+  background: #f1f3f6;
+  overflow: hidden;
+}
+
+.cap .bar > span {
+  display: block;
+  height: 100%;
+  background: #111;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Chips – stavy */
+.chip.success {
+  background: #e7f8ee;
+  border-color: #b9e8c9;
+  color: #166534;
+}
+
+.chip.gray {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.chip.info {
+  background: #eff6ff;
+  border-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* --- Jemnejší progress bar --- */
+.bar.thin {
+  width: 200px;
+  height: 4px;
+  border-radius: 999px;
+  background: #f1f3f6;
+  overflow: hidden;
+}
+
+.bar.thin > span {
+  display: block;
+  height: 100%;
+  background: #111;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Meta sekcia (lišta + stav) */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Popis – max 2 riadky */
+.desc {
+  margin: 2px 0 6px;
+  color: var(--muted);
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Farby pre štítky */
+.chip.success {
+  background: #e7f8ee;
+  border-color: #b9e8c9;
+  color: #166534;
+}
+
+.chip.gray {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.chip.info {
+  background: #eff6ff;
+  border-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Menej výrazné tlačidlo “Sledovať” */
+.btn.ghost {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+/* ===== Notifikácie ===== */
+.notif-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.notif {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d1d5db;
+}
+
+.notif.info .notif-dot {
+  background: #3b82f6;
+}
+
+.notif.warn .notif-dot {
+  background: #f59e0b;
+}
+
+.notif.ok .notif-dot {
+  background: #16a34a;
+}
+
+.notif-text {
+  font-size: 14px;
+}
+
+/* ===== Credits ring ===== */
+.credits-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ring {
+  width: 120px;
+  height: 120px;
+}
+
+.ring svg {
+  width: 120px;
+  height: 120px;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #eef1f5;
+  stroke-width: 12;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.ring-text {
+  font-size: 14px;
+  fill: var(--fg);
+  font-weight: 700;
+}
+
+/* ===== Timeline ===== */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.t-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #111;
+}
+
+.t-main .bold {
+  margin-bottom: 2px;
+}
+
+/* ===== Week strip (7 dní) ===== */
+.weekstrip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.day {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  background: #fff;
+  display: grid;
+  gap: 8px;
+}
+
+.day.today {
+  outline: 2px solid #111;
+  outline-offset: 0;
+}
+
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.dow {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.dom {
+  font-weight: 700;
+}
+
+.day-body {
+  display: grid;
+  gap: 6px;
+}
+
+.pill {
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 6px;
+  background: #f6f7fb;
+}
+
+.small {
+  font-size: 12px;
+}
+
+/* ====================== Announcements (Student) ====================== */
+.ann-toolbar {
+  padding: 12px;
+}
+
+.ann-toolbar-row {
+  display: grid;
+  grid-template-columns: 1fr 180px auto auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.ann-select {
+  padding-right: 30px;
+}
+
+/* Karta oznamu */
+.ann-card {
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.04);
+  transition: box-shadow .2s ease, transform .08s ease, border-color .2s ease, background .2s ease;
+}
+
+.ann-card:hover {
+  box-shadow: 0 14px 38px rgba(2,6,23,0.06);
+}
+
+.ann-card.is-pinned {
+  border-color: #dbeafe;             /* jemný hint, že je pripnuté */
+  background: #f8fbff;
+}
+
+.ann-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.ann-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ann-title {
+  margin: 2px 0 2px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ann-meta {
+  margin-bottom: 6px;
+}
+
+.ann-body {
+  margin: 0;
+}
+
+/* menšia typografia pre checkbox v toolbare */
+.checkbox-row.small {
+  font-size: 13px;
+  color: var(--fg);
+}
+
+/* Chip „NOVÉ“ – výrazný, ale čistý */
+.chip.new {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+/* tlačidlá v hlavičke – menší vizuálny šum na mobile */
+.ann-actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+/* prázdny stav */
+.ann-empty {
+  text-align: center;
+  padding: 24px;
+}
+
+/* Responsivita toolbaru */
+@media (max-width: 860px) {
+  .ann-toolbar-row {
+    grid-template-columns: 1fr 150px auto auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .ann-toolbar-row {
+    grid-template-columns: 1fr;
+  }
+  .ann-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .ann-actions .btn {
+    width: auto;
+  }
+}
+
+/* ====================== Announcements 2025 ====================== */
+
+/* Sticky toolbar pod sticky headerom – uprav top podľa výšky .header */
+.ann-toolbar.sticky {
+  position: sticky;
+  top: 60px;
+  z-index: 6;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.7);
+}
+
+/* Toolbar layout – o chlp väčšie, vzdušnejšie */
+.ann-toolbar { padding: 12px; }
+.ann-toolbar-row {
+  display: grid;
+  grid-template-columns: 1fr 200px auto auto auto;
+  gap: 10px;
+  align-items: center;
+}
+@media (max-width: 920px) {
+  .ann-toolbar-row { grid-template-columns: 1fr 160px auto auto; }
+}
+@media (max-width: 640px) {
+  .ann-toolbar-row { grid-template-columns: 1fr; }
+}
+
+/* Ann list spacing */
+.ann-list { gap: 14px; }
+
+/* Karta – moderný „glass“ štýl s mikro-animáciou */
+.ann-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.95)) 0 0/100% 100%,
+    var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(2,6,23,0.05);
+  transition: box-shadow .18s ease, transform .06s ease, border-color .18s ease, background .2s ease;
+}
+.ann-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px rgba(2,6,23,0.08);
+}
+.ann-card.is-pinned {
+  border-color: #dbeafe;
+  background:
+    linear-gradient(180deg, #f8fbff, #ffffff) 0 0/100% 100%,
+    var(--card);
+}
+
+/* „Rail“ indikátor – jemná zvislá línia vľavo, silnejšia pri neprečítanom */
+.ann-card .ann-rail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: transparent;
+  border-radius: 4px 0 0 4px;
+  transition: background .2s ease, width .15s ease;
+}
+.ann-card.is-unread .ann-rail {
+  background: #111;          /* var(--accent) */
+  width: 6px;
+}
+.ann-card.is-pinned .ann-rail {
+  background: #93c5fd;       /* modrastý hint pre pin */
+}
+
+/* Hlavička */
+.ann-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+/* Tagy – kapsuly kompaktnejšie a „elevated“ */
+.ann-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+.chip.subtle { background: #f6f7fb; border-color: #e6e9f2; }
+.chip.code   { background: #eef2ff; border-color: #dbe3ff; color: #1d4ed8; }
+.chip.info   { background: #eff6ff; border-color: #dbeafe; color: #1d4ed8; }
+.chip.new    { background: #111; border-color: #111; color: #fff; }
+
+/* Titul + meta – moderná typografia */
+.ann-title {
+  margin: 2px 0 2px;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+.ann-meta { margin-bottom: 8px; font-size: 12px; }
+
+/* Telo textu s lepšou čitateľnosťou */
+.ann-body {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Akcie – decentné kapsulové tlačidlá */
+.ann-actions { display: inline-flex; gap: 8px; }
+.btn.pill {
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+.btn.pill.subtle {
+  background: #fff;
+  border-color: #d1d5db;
+}
+.btn.pill.subtle[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+  border-color: #111;
+}
+
+/* Prázdny stav */
+.ann-empty { text-align: center; padding: 28px; }
+
+/* Hover feedback pre celú kartu (klikanie na akcie má prioritu) */
+.ann-card:has(.btn:hover) { box-shadow: 0 14px 36px rgba(2,6,23,0.07); }
+
+/* Dark mode (voliteľné – rešpektuje OS) */
+@media (prefers-color-scheme: dark) {
+  .ann-toolbar.sticky {
+    background: rgba(17,17,17,0.5);
+  }
+  .ann-card {
+    background:
+      linear-gradient(180deg, rgba(32,32,34,0.85), rgba(32,32,34,0.9)),
+      #1f1f21;
+    border-color: #2a2a2e;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .chip { background: #111316; border-color: #2a2a2e; color: #e5e7eb; }
+  .chip.subtle { background: #17181b; border-color: #2a2a2e; }
+  .chip.code { background: #1a2238; border-color: #223053; color: #93c5fd; }
+  .chip.info { background: #101726; border-color: #1f2a44; color: #93c5fd; }
+  .chip.new { background: #e5e7eb; color: #111; border-color: #e5e7eb; }
+  .btn.pill.subtle { background: #111316; border-color: #2a2a2e; color: #e5e7eb; }
+  .ann-card.is-pinned { background: linear-gradient(180deg, #0f1522, #15161a); border-color: #1f2a44; }
+  .ann-card.is-unread .ann-rail { background: #e5e7eb; }
+}
+
+/* ===== FIX: Announcements – svetlý 2025 look (override) ===== */
+
+/* Toolbar – biely, jemný tieň, zaoblenie */
+.ann-toolbar.sticky {
+  position: sticky;
+  top: 60px;
+  z-index: 6;
+  backdrop-filter: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+
+/* Vstupy v toolbare nech sú svetlé */
+.ann-toolbar .input,
+.ann-toolbar select {
+  background: #fff;
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+/* Karty – späť na čistú bielu, jemný tieň, bez tmavých gradientov */
+.ann-card {
+  background: #fff !important;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.06);
+  transform: none;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.ann-card:hover {
+  box-shadow: 0 12px 32px rgba(2,6,23,0.08);
+}
+.ann-card.is-pinned {
+  background: #fbfdff !important;        /* jemný náznak pripnutia */
+  border-color: #dbeafe;
+}
+
+/* Rail – veľmi nenápadný, aby neťahal oči */
+.ann-card .ann-rail { width: 3px; background: transparent; }
+.ann-card.is-unread .ann-rail { background: #111; width: 4px; opacity: 0.9; }
+.ann-card.is-pinned .ann-rail { background: #93c5fd; width: 4px; }
+
+/* Nadpis, meta, telo – lepší kontrast a rozostupy */
+.ann-title {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 2px 0 2px;
+  color: var(--fg);
+}
+.ann-meta { color: var(--muted); margin-bottom: 6px; }
+.ann-body { color: var(--fg); line-height: 1.55; }
+
+/* Chips – svetlé, konzistentné s paletou */
+.chip { background: #fff; border: 1px solid var(--border); color: var(--fg); }
+.chip.subtle { background: #f6f7fb; border-color: #e6e9f2; }
+.chip.code { background: #eef2ff; border-color: #dbe3ff; color: #1d4ed8; }
+.chip.info { background: #eff6ff; border-color: #dbeafe; color: #1d4ed8; }
+.chip.new { background: #111; border-color: #111; color: #fff; }
+
+/* Akcie – kapsulové tlačidlá v svetlom štýle */
+.ann-actions .btn { border-radius: 999px; padding: 8px 12px; font-weight: 700; }
+.ann-actions .btn.solid { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.ann-actions .btn.outline,
+.ann-actions .btn.pill,
+.ann-actions .btn.subtle {
+  background: #fff;
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.ann-actions .btn.subtle[aria-pressed="true"] {
+  background: #111; color: #fff; border-color: #111;
+}
+
+/* Zjemnenie okrajov a medzier v zozname */
+.ann-list { gap: 12px; }
+.card + .card { margin-top: 0; }
+
+/* ----- Dôležité: odstráň temný režim pre tieto karty (ak OS prepne na dark) ----- */
+@media (prefers-color-scheme: dark) {
+  .ann-toolbar.sticky { background: #fff; border-color: var(--border); }
+  .ann-card { background: #fff !important; border-color: var(--border); box-shadow: 0 8px 24px rgba(2,6,23,0.12); }
+  .ann-title, .ann-body { color: var(--fg); }
+  .chip { background: #fff; border-color: var(--border); color: var(--fg); }
+  .chip.new { background: #111; color: #fff; border-color: #111; }
+}
+
+/* ======================= ORANGE THEME (minimal overrides) ======================= */
+
+/* 1) Paleta – jemné pozadie, teplý accent, jemnejšie bordery */
+:root {
+  --bg: #fffaf6;           /* teplé, takmer biele pozadie */
+  --fg: #111111;           /* text */
+  --muted: #6b7280;        /* sekundárny text */
+  --border: #f1e7dd;       /* jemnejšia hranica */
+  --card: #ffffff;
+
+  --accent: #ea580c;       /* oranžová 600 */
+  --accent-700: #c2410c;   /* tmavšia na dôrazy */
+  --accent-100: #fff1e8;   /* veľmi jemná výplň / highlight */
+  --accent-ring: #fed7aa;  /* focus ring / highlight */
+}
+
+/* 2) Tlačidlá, linky, focusy – používaj akcent */
+.btn.solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.outline {
+  border-color: var(--accent);
+}
+.btn:focus-visible,
+.form-input:focus,
+.form-input:focus-within,
+.input:focus,
+.table input:focus,
+.table select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* 3) Progress bary a indikátory – oranžová namiesto #111 */
+.bar.thin > span,
+.cap .bar > span,
+.session-cap .bar > span,
+.points .bar > .fill {
+  background: var(--accent) !important;
+}
+
+/* 4) Chipy – „NOVÉ“ a INFO v oranžovej */
+.chip.new {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.chip.info {
+  background: var(--accent-100);
+  border-color: var(--accent-ring);
+  color: var(--accent-700);
+}
+
+/* 5) Oznamy – jemné oranžové akcenty (pin/unread rail, hover) */
+.ann-card.is-pinned {
+  background: #fffaf7 !important;
+  border-color: var(--accent-ring);
+}
+.ann-card .ann-rail { width: 3px; background: transparent; }
+.ann-card.is-unread .ann-rail { background: var(--accent-700); width: 4px; opacity: .95; }
+.ann-card.is-pinned .ann-rail { background: var(--accent); width: 4px; }
+
+/* 6) Tabs – aktívna zvýraznená oranžová (ak tlačidlá v tabu používajú .btn) */
+.tabs .btn.solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* 7) Jemnejšie tiene kariet – neťahajú oči */
+.card,
+.ann-card {
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.06);
+}
+.ann-card:hover {
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.08);
+}
+
+/* 8) Nedávaj tvrdú čiernu výplň nikde – použime akcent */
+.points .bar > span { background: var(--accent); }
+
+/* 9) Dark mode override – nech ostane svetlý oranžový aj v tmavom OS (voliteľné) */
+@media (prefers-color-scheme: dark) {
+  .ann-card,
+  .card {
+    background: #ffffff !important;
+    border-color: var(--border);
+    color: var(--fg);
+  }
+  .chip { background: #fff; border-color: var(--border); color: var(--fg); }
+}
+
+/* --- Micro-tuning orange theme --- */
+.tabs .btn.solid:focus-visible,
+.tabs .btn.solid:active {
+  background: var(--accent-700);
+  border-color: var(--accent-700);
+}
+
+.ann-card .ann-rail { opacity: .9; }
+.ann-card.is-unread .ann-rail { opacity: .95; }
+.ann-card:is(:hover, :focus-within) {
+  box-shadow: 0 12px 30px rgba(2,6,23,0.09);
+}
+
+.chip { padding: 0 8px; line-height: 22px; }
+
+.ann-actions .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(2,6,23,0.08);
+}
+
+.ann-toolbar.sticky {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* menší tieň pre karty ďalej v liste */
+.ann-list .ann-card:nth-child(n+4) {
+  box-shadow: 0 6px 18px rgba(2,6,23,0.05);
+}
+
+/* lepší focus aj pre outline tlačidlá a selecty */
+.btn.outline:focus-visible,
+.ann-toolbar select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* --- Modern Tabs Redesign 2025 --- */
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 14px;
+  background: #fffaf6;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Všeobecný štýl tab tlačidiel */
+.tabs .btn {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--fg);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+/* Hover efekt – jemný tieň a podfarbenie */
+.tabs .btn:hover {
+  background: var(--accent-100);
+  border-color: transparent;
+  color: var(--accent-700);
+  transform: translateY(-1px);
+}
+
+/* Aktívna tabka */
+.tabs .btn.solid {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+}
+
+/* Nahradí predchádzajúci „outline“ variant */
+.tabs .btn.outline {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--fg);
+}
+
+/* Focus ring */
+.tabs .btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Jemná animácia pre kliknutie */
+.tabs .btn:active {
+  transform: scale(0.97);
+}
+
+/* --- FORCE: väčšie horizontálne logo v hlavičke --- */
+.header .logo-horizontal {
+  width: 100px !important;   /* nastav reálnu šírku loga */
+  height: 50px !important;   /* nech sa výška dopočíta */
+  display: block;
+  object-fit: contain;
+}
+@media (min-width: 1280px) {
+  .header .logo-horizontal { width: 220px !important; }
+}
+
+/* ===== Textové logo (dočasne namiesto obrázka) ===== */
+.logo-text {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.logo-text span {
+  color: var(--accent); /* oranžová farba MAIS */
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+/* Na väčších displejoch nech to pôsobí ako brand */
+@media (min-width: 960px) {
+  .logo-text {
+    font-size: 22px;
+  }
+  .logo-text span {
+    font-size: 24px;
+  }
+}
+
+/* Header layout fix */
+.header { padding: 10px 16px; }
+.header-inner{
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;         /* dôležité: vertikálne zarovnanie jedného riadku */
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Textové logo – nech nesťahuje riadok */
+.logo-text{ margin:0; line-height:1.1; display:flex; align-items:baseline; gap:6px; }
+
+/* Pravá strana – role + odhlásiť */
+.top-actions{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* Nápis STUDENT ako jemný chip */
+.role-chip{
+  display:inline-flex;
+  align-items:center;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+  background: #fff;
+}
+
+/* Menšie displeje – zmenši nadpis, nech sa nezlomí */
+@media (max-width: 640px){
+  .logo-text{ font-size: 18px; }
+  .logo-text span{ font-size: 20px; }
+}
+
+/* ===== Header layout reset (ľavé zarovnanie, šírka ako obsah) ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* jednotný vnútorný kontajner pre header aj tabs */
+.bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* textové "logo" – menšie, ľahké */
+.brand-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-size: 20px;         /* zmenšené oproti predtým */
+  text-align: left;
+  color: var(--fg);
+}
+.brand-mark { 
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 22px;
+}
+
+/* role chip + odhlásiť v jednom riadku vpravo */
+.top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.role-chip{
+  display:inline-flex; align-items:center;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background:#fff; color:var(--fg);
+}
+
+/* tabs – čisté "pill" a rovnaká šírka ako obsah */
+.tabs {
+  background: #fffaf6;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  gap: 6px;
+}
+.tabs .btn {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--fg);
+  background: transparent;
+  transition: all .2s ease;
+}
+.tabs .btn:hover {
+  background: var(--accent-100);
+  color: var(--accent-700);
+  transform: translateY(-1px);
+}
+.tabs .btn.solid {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, .25);
+}
+
+/* responsívne: na menších šírkach necháme len "MAIS" */
+@media (max-width: 900px){
+  .brand-long { display: none; }
+  .brand-title { font-size: 18px; }
+  .brand-mark { font-size: 20px; }
+}
+
+/* --- Header: 2 riadky (brand+odhlásiť) + (tabs) --- */
+.header{
+  display: block;                /* zrušíme flex z predchádzajúceho bloku */
+}
+
+.header .wrap{
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* druhý riadok (tabs) nech je zarovnaný vľavo, nie space-between */
+.header .wrap:has(.tabs){
+  justify-content: flex-start;
+  padding-top: 0;                /* opticky bližšie k hornému riadku */
+  padding-bottom: 8px;
+}
+
+/* Základ: výška a zaoblenie nech sú konzistentné všade */
+.btn {
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: transform .06s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+/* Primárne (plné) – nechá sa, ale jemnejší tieň pri hoveri */
+.btn.solid {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 6px 14px rgba(234,88,12,0.25);
+}
+.btn.solid:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(234,88,12,0.30); }
+.btn.solid:active { transform: translateY(0); }
+
+/* NOVÉ: Soft/Tonal – ideálne do bielych kariet ako sekundárne */
+.btn.soft {
+  background: var(--accent-100);     /* jemná oranžová výplň */
+  color: var(--accent-700);
+  border-color: var(--accent-ring);
+  box-shadow: 0 2px 6px rgba(234,88,12,0.10) inset;
+}
+.btn.soft:hover {
+  background: #ffe7d6;               /* o chlp tmavšia */
+  box-shadow: 0 3px 8px rgba(234,88,12,0.14) inset;
+}
+.btn.soft:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring), 0 2px 6px rgba(234,88,12,0.10) inset;
+}
+
+/* „Outline“, ale moderný – iba mimo kariet (napr. v toolbare) */
+.btn.outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent-700);
+}
+.btn.outline:hover {
+  background: var(--accent-100);
+  border-color: var(--accent);
+}
+
+/* Kontekstové pravidlo: ak je outline v .card, automaticky ho premeň na soft */
+.card .btn.outline {
+  background: var(--accent-100);
+  color: var(--accent-700);
+  border-color: var(--accent-ring);
+  box-shadow: 0 2px 6px rgba(234,88,12,0.10) inset;
+}
+
+/* Ghost – do headera a sekundárnych akcií bez rámika */
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg);
+}
+.btn.ghost:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+/* Link-ové tlačidlo (na textové akcie) */
+.btn.link {
+  background: transparent;
+  border: 0;
+  padding: 0 2px;
+  color: var(--accent-700);
+}
+.btn.link:hover { text-decoration: underline; }
+
+/* Disabled – jemné, bez tvrdého šedého */
+.btn:disabled {
+  opacity: .55;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* Skupiny tlačidiel v kartách – rovnaká výška a rytmus */
+.btn-group { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+
+/* Tabs – drobné zjemnenie, nech aktívny „pill“ viac žiari */
+.tabs .btn { min-height: 34px; }
+.tabs .btn.solid { box-shadow: 0 6px 14px rgba(234,88,12,.25); }
+.tabs .btn.outline { border-color: transparent; }
+.tabs .btn.outline:hover { border-color: transparent; background: var(--accent-100); color: var(--accent-700); }
+
+/* Karty – o fúz jemnejší rámik a tienik pre elegantnejší kontrast */
+.card {
+  border-color: #f3e9de;             /* jemnejšie ako var(--border) */
+  box-shadow: 0 8px 22px rgba(2,6,23,0.06);}
+  /* ===== Seamless tabs → content (žiadny biely pás) ===== */
+
+/* tabs majú rovnaké pozadie ako stránka a menší spodný padding */
+.tabs{
+  background: var(--bg);            /* namiesto čisto bielej */
+  padding-top: 6px;
+  padding-bottom: 6px;              /* zmenšené */
+  border-bottom: 1px solid var(--border);
+}
+
+/* wrap s tabmi nemá extra spodný padding */
+.header .wrap:has(.tabs){
+  padding-bottom: 0;
+}
+
+/* tesne pod tabuľami – menší top-padding, mierne vytiahnutie nahor */
+.container{
+  padding-top: 8px;                 /* z 16 → 8 (alebo 6) */
+  margin-top: -2px;                 /* „prilepí“ obsah na border tabs */
+}
+
+/* ak chceš úplne bez oddelovacieho bordera, vypni ho:
+.tabs{ border-bottom: 0; }
+.container{ margin-top: 0; } */
+
+/* voliteľné: jemná „seam“ tieňová linka priamo pod tabs (príjemnejšie ako plný border) */
+.header .wrap:has(.tabs){
+  position: relative;
+}
+.header .wrap:has(.tabs)::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-1px; height:10px;
+  pointer-events:none;
+  background: linear-gradient(to bottom, rgba(2,6,23,0.06), rgba(2,6,23,0));
+}
+
+/* ===== Seamless header → tabs → content (clean 2025) ===== */
+
+/* 1) Žiadne extra pozadie ani tieň pod tabuľami */
+.header .wrap:has(.tabs)::after { content: none !important; }  /* zrušíme ten gradientový prúžok, ak je */
+
+/* 2) Tabs bez “karty”: žiadne box-shadow, žiadny rámik, bez farby pozadia */
+.tabs{
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 0 2px !important;
+  box-shadow: none !important;
+}
+
+/* 3) Jediný decentný deliaci vlas (inset línia) priamo pod tabs */
+.tabs::after{
+  content:"";
+  display:block;
+  height:1px;
+  background: var(--border);
+  margin-top: 8px;          /* vzdialenosť línie od tlačidiel */
+}
+
+/* 4) Obsah nalepiť na tabs – žiadne zbytočné “vzducho-vankúše” */
+.container{
+  margin-top: 0 !important;
+  padding-top: 10px !important;
+}
+
+/* 5) Tlačidlá tabov: žiadne biele plochy okolo, len pill a čistý hover */
+.tabs .btn{
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.tabs .btn:hover{
+  background: var(--accent-100);
+  color: var(--accent-700);
+  transform: translateY(-1px);
+}
+
+/* Aktívny tab – výrazný pill + drobná podčiarkovacia linka, ktorá vizuálne „spája“ s obsahom */
+.tabs .btn.solid{
+  background: var(--accent);
+  border-color: var(--accent);
+  color:#fff;
+  box-shadow: 0 4px 12px rgba(234,88,12,.22);
+  position: relative;
+}
+.tabs .btn.solid::after{
+  content:"";
+  position:absolute;
+  left: 18px; right: 18px; bottom: -10px;   /* presne nad deliacu čiaru */
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: .95;
+}
+
+/* 6) Horný riadok headera kompaktnejší, nech to celé pôsobí súdržne */
+.header .wrap:first-child{
+  padding-bottom: 6px !important;
+}
+
+/* ---- Progress bar pre body ---- */
+.points {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.points .bar {
+  position: relative;
+  width: 120px;
+  height: 10px;
+  background: #eef2f7;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.points .bar .fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  transition: width 0.35s ease;
+  display: block;
+  background: var(--accent);
+}
+
+/* Farby podľa známky */
+.fill.grade-A { background: #22c55e; } /* zelená */
+.fill.grade-B { background: #3b82f6; } /* modrá */
+.fill.grade-C { background: #06b6d4; } /* tyrkysová */
+.fill.grade-D { background: #f59e0b; } /* žltá */
+.fill.grade-E { background: #f97316; } /* oranžová */
+.fill.grade-F { background: #ef4444; } /* červená */
+
+/* Lepšia čitateľnosť číslic */
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== LOGIN PAGE BUTTON – KOMPAKTNÉ, NEŠIROKÉ ===== */
+
+.auth-card .btn.solid.btn-full {
+  display: inline-block;
+  width: auto !important;       /* zruší roztiahnutie */
+  min-width: 100px;
+  min-height: 32px;
+  padding: 6px 14px;            /* malé, ale pohodlné */
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+  box-shadow: none;
+
+  align-self: flex-start;       /* nech je vľavo, nie na stred */
+  justify-self: flex-start;
+}
+
+/* hover – decentné stmavenie, bez efektov */
+.auth-card .btn.solid.btn-full:hover {
+  background: #000;
+  border-color: #000;
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* disabled fallback */
+.auth-card .btn.solid.btn-full:disabled {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ===== GLOBAL BUTTON FLAT STYLE (úplne hranaté, bez bubble efektu) ===== */
+
+.btn,
+.btn.solid,
+.btn.outline,
+.btn.soft,
+.btn.ghost,
+.btn.link,
+.btn.pill {
+  border-radius: 0px !important;  /* žiadne obliny */
+  min-height: 34px;
+  padding: 8px 14px;
+  font-weight: 600;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* hover – žiadne poskakovanie ani extra tieň */
+.btn:hover,
+.btn:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* outline/soft/ghost zachovávajú farby, len tvar */
+.btn.outline,
+.btn.soft,
+.btn.ghost,
+.btn.link {
+  border-radius: 0px !important;
+}
+
+/* tabové tlačidlá (ak používajú .btn) – zarovnané s hranatým štýlom */
+.tabs .btn {
+  border-radius: 0px !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* skupiny tlačidiel – rovnaké rozostupy */
+.btn-group {
+  gap: 8px;
+}
+
+.actions-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+/* Chip pre akademický rok + týždeň */
+.chip-semester {
+  background: var(--accent-100);
+  border-color: var(--accent-ring);
+  color: var(--accent-700);
+  font-size: 11px;
+  text-transform: none;
+}
+
+/* ===== Rozvrh – sloty v mriežke ===== */
+
+.schedule-slot {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 6px 8px;
+  display: grid;
+  gap: 3px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* vybraný slot – silnejšia farba, oranžový prúžok, ring */
+.schedule-slot--selected {
+  border-color: var(--accent-700);
+  background: var(--accent-100);
+  box-shadow: 0 0 0 1px var(--accent-ring) inset;
+}
+
+.schedule-slot--selected::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent-700);
+}
+
+/* badge „Vybrané“ v pravom hornom rohu */
+.schedule-slot-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--accent-700);
+  color: #fff;
+}
+
+/* typografia vo vnútri slotu */
+.schedule-slot-title {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.schedule-slot-meta {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.schedule-slot-hint {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ===== Tlačové zostavy (študent) ===== */
+
+.print-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.print-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.print-year select {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 8px;
+  font-size: 13px;
+  background: #fff;
+}
+
+/* zoznam tlačových zostáv */
+.print-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* obdĺžniky v štýle originálneho MAIS, ale prehľadnejšie */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  background: #4b4b4b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.print-btn:hover {
+  background: #333333;
+}
+
+.print-btn-icon {
+  font-size: 13px;
+}
+
+.print-btn-label {
+  white-space: nowrap;
+}
+
+/* ===== Tlačové zostavy (študent) – prehľadnejší layout ===== */
+
+.print-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.print-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.print-year select {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 6px 8px;
+  font-size: 13px;
+  background: #fff;
+}
+
+/* zoznam tlačových zostáv = stĺpec riadkov */
+.print-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* jeden riadok: tlačidlo + popis */
+.print-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* „šedé“ obdĺžniky – inšpirované MAIS, ale čitateľnejšie */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  background: #4b4b4b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.print-btn:hover {
+  background: #333333;
+}
+
+.print-btn-icon {
+  font-size: 13px;
+}
+
+.print-btn-label {
+  white-space: nowrap;
+}
+
+/* popis pri tlačidle */
+.print-row-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== Tlačové zostavy (študent) – jemnejší pastelový dizajn ===== */
+
+.print-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.print-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.print-year select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.print-year select:hover {
+  border-color: var(--color-primary);
+}
+
+/* hlavný zoznam */
+.print-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* jeden riadok */
+.print-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.print-row:last-child {
+  border-bottom: none;
+}
+
+/* tlačidlo – jemné, nie tmavé */
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f8f8f8;
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.print-btn:hover {
+  background: var(--accent-100, #fff4ec);
+  border-color: var(--color-primary, #ff7b2e);
+  color: var(--color-primary, #ff7b2e);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.print-btn-icon {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.print-btn-label {
+  white-space: nowrap;
+}
+
+/* popis */
+.print-row-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ========================================================= */
+/* ======== ŠTUDENTSKÝ ROZVRH – výber blokov =============== */
+/* ========================================================= */
+
+.schedule-container {
+  display: grid;
+  gap: 12px;
+}
+
+/* zoznam blokov */
+.schedule-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* každý blok */
+.schedule-block {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+/* hover efekt */
+.schedule-block:hover {
+  background: var(--accent-100);
+  border-color: var(--accent-ring);
+}
+
+/* vybraný blok */
+.schedule-block.selected {
+  border-color: var(--accent-700);
+  background: var(--accent-100);
+  box-shadow: 0 0 0 1px var(--accent-ring) inset;
+}
+
+/* nadpis predmetu */
+.schedule-block-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* meta info (čas, miestnosť, deň) */
+.schedule-block-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* horná lišta s akciami */
+.schedule-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.schedule-toolbar .btn {
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.schedule-toolbar .chip {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+/* =======================
+   Student Schedule Layout
+   ======================= */
+
+.schedule-page {
+  display: grid;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.schedule-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  padding: 4px;
+}
+
+.schedule-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+
+.schedule-item:hover {
+  border-color: var(--accent-300);
+  background: #fffaf6;
+}
+
+.schedule-item.selected {
+  border: 2px solid var(--color-primary);
+  background: var(--accent-50);
+}
+
+.si-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.si-type {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--accent-700);
+}
+
+.si-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ======================================
+   STUDY SCHEDULE – CLEANER LAYOUT + SPACING
+   ====================================== */
+
+/* viac priestoru medzi kartami */
+.schedule-page .card {
+  margin-top: 18px;
+}
+
+/* prvá karta – menej vzduchu hore */
+.schedule-page .card:first-child {
+  margin-top: 4px;
+}
+
+/* formulár – decentné oddelenie a pozadie */
+.study-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #fffaf6; /* jemné pastelové pozadie */
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+/* vstupy – rovnaká výška, úzke */
+.study-form input,
+.study-form select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #fff;
+  height: 34px;
+}
+
+.study-form input:focus,
+.study-form select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+
+/* tlačidlo v strede výšky */
+.study-form button {
+  height: 34px;
+  font-size: 13px;
+}
+
+/* zoznam blokov – viac priestoru a lepšie oddelenie */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+/* každý blok – ľahší tieň, viac priestoru vo vnútri */
+.schedule-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.04);
+  transition: all 0.15s ease;
+}
+
+.schedule-item:hover {
+  border-color: var(--accent-ring);
+  background: #fff9f4;
+  box-shadow: 0 4px 10px rgba(2, 6, 23, 0.06);
+}
+
+/* hlavička predmetu */
+.si-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.si-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.si-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* metadáta (čas, miestnosť) */
+.si-meta {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+/* tlačidlo odstrániť – zarovnané, nie nalepené */
+.schedule-item button {
+  margin-top: 6px;
+  justify-self: start;
+}
+
+/* celá sekcia pôsobí vzdušnejšie */
+.schedule-page {
+  display: grid;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 20px;
+}
+
+/* =========================================
+   STUDY SCHEDULE – MENEJ BUBLINKOVÝ FLAT LOOK
+   ========================================= */
+
+/* karty na stránke rozvrhu – menej zaoblené, bez tieňov */
+.schedule-page .card {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  border-color: var(--border);
+}
+
+/* formulár hore – čistý prúžok, nie „krabica so zaoblením“ */
+.schedule-page .card:nth-of-type(2) .study-form {
+  background: #fff;                  /* biele, nie krémové */
+  border-radius: 0;                  /* úplne rovné rohy */
+  border: 1px solid var(--border);
+  box-shadow: none;
+  padding: 8px 10px;
+  gap: 6px;
+}
+
+/* vstupy vo formulári – hranatejšie, kompaktné */
+.study-form select,
+.study-form input {
+  border-radius: 2px !important;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* tlačidlo Pridať v jednom riadku s inputmi */
+.study-form button {
+  height: 30px;
+  border-radius: 2px !important;
+}
+
+/* zoznam blokov – mriežka s menšími „kartami“ */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* samotný blok – flat, len tenký rámik */
+.schedule-item {
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.schedule-item:hover {
+  background: #fffaf4;               /* veľmi jemný hover */
+  border-color: var(--accent-ring);
+}
+
+/* hlavička predmetu – trocha menšia typografia */
+.si-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.si-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* metadá – drobné, sivé, nech nerobia „hluk“ */
+.si-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* tlačidlo Odstrániť bez bubliny */
+.schedule-item button {
+  margin-top: 4px;
+  padding: 0;
+  border-radius: 0 !important;
+  font-size: 13px;
+}
+
+/* === Farebné rozlíšenie rozvrhu pre študenta === */
+.schedule-block {
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  transition: 0.2s ease;
+  font-size: 13px;
+}
+
+/* Text vo vnútri */
+.schedule-block .block-title {
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.schedule-block .block-meta {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #444;
+}
+
+/* === Typy blokov === */
+
+/* Prednáška */
+.schedule-block.prednáška {
+  background: #fff4e5;
+}
+.schedule-block.prednáška.selected {
+  border: 2px solid #ff7b2e;
+  background: #ffe8d4;
+}
+
+/* Cvičenie */
+.schedule-block.cvičenie {
+  background: #e5f7ff;
+}
+.schedule-block.cvičenie.selected {
+  border: 2px solid #0094d8;
+  background: #d7f0ff;
+}
+
+/* Seminár */
+.schedule-block.seminár {
+  background: #f3e6ff;
+}
+.schedule-block.seminár.selected {
+  border: 2px solid #b16aff;
+  background: #e9d8ff;
+}
+
+/* Hover efekt */
+.schedule-block:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+/* rozpis čiastkových hodnotení pod predmetom */
+.grade-breakdown {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.grade-breakdown li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.grade-breakdown .label {
+  font-weight: 600;
+}
+
+.grade-breakdown .pts {
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-breakdown .comment {
+  color: var(--muted);
+}
+
+/* Celý gradebook – viac vzduchu medzi blokmi */
+.gradebook {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Sekcie */
+.gradebook-section {
+  padding: 6px 0 0;
+}
+
+.gradebook-section--secondary {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 24px;
+}
+
+/* Hlavičky sekcií */
+.gradebook-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+/* Form – výsledné body: viac medzier, lepšie zarovnanie */
+.gradebook-final-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: end;
+  margin-top: 8px;
+}
+
+.gradebook-final-button {
+  justify-content: flex-end;
+}
+
+/* Form – čiastkové hodnotenie */
+.gradebook-partial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.gradebook-partial-row {
+  display: grid;
+  gap: 12px;
+}
+
+.gradebook-partial-row--top {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.gradebook-partial-row--bottom {
+  grid-template-columns: minmax(0, 3fr) auto;
+  align-items: end;
+}
+
+/* Všetky inputy a selecty nech siahajú na plnú šírku */
+.gradebook input[type="text"],
+.gradebook input[type="number"],
+.gradebook select,
+.gradebook textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Veľká bublina na komentár */
+.gradebook-textarea {
+  min-height: 84px;            /* vyššia bublina */
+  resize: vertical;            /* nech si učiteľ vie zväčšiť, ak chce */
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+/* Súčet bodov – jemnejšie, ale čitateľné */
+.gradebook-total {
+  font-size: 0.8rem;
+  margin: 0 0 10px;
+}
+
+/* Body – bar + číslo pekne zarovnané */
+.points {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.points .bar {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.points .fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+}
+
+.points-value {
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Responsívne – na užšej šírke sa to pekne zalomí, ale ostane vzdušné */
+@media (max-width: 900px) {
+  .gradebook-final-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .gradebook-final-button {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .gradebook-partial-row--top {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  }
+
+  .gradebook-partial-row--bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.gradebook-final-button button {
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;           /* medzera medzi label textom a inputom */
+}
